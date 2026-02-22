@@ -1,0 +1,4 @@
+imports:
+  - test_data/dochub_metamodel/root.yaml
+  - test_data/components.yaml
+  - test_data/contexts_app.yaml

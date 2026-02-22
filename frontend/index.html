@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Иерархия</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/split.js/dist/split.min.js"></script>
+
+</head>
+
+<body class="app-loading">
+
+  <div class="app">
+
+    <!-- LEFT -->
+    <div id="left" class="sidebar">
+      <div class="header">
+        <div class="header-left">
+          <h1>Иерархия</h1>
+          <span id="treeStatus" class="status-dot" title="Статус YAML"></span>
+        </div>
+
+        <div class="header-actions">
+          <input type="file" id="uploadYamlTree" accept=".yml,.yaml" hidden />
+
+          <button class="icon-btn" id="uploadTreeBtn" title="Загрузить YAML">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v12m0-12 4 4m-4-4-4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+          </button>
+
+          <button class="icon-btn" id="downloadTreeBtn" title="Скачать YAML">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21V9m0 12-4-4m4 4 4-4M4 5V3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2" />
+            </svg>
+          </button>
+
+          <button class="icon-btn" id="addRoot" title="Добавить root">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+
+          <button class="icon-btn" id="reloadTreeBtn" title="Перезагрузить">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 12a9 9 0 1 1-3-6.7M21 5v6h-6" />
+            </svg>
+          </button>
+
+        </div>
+      </div>
+
+      <div class="tree" id="tree"></div>
+    </div>
+
+    <!-- RIGHT -->
+    <div id="right" class="editor">
+      <div class="editor-header">
+        <span id="editorTitle">Выберите компонент</span>
+        <button id="saveBtn" class="save-btn hidden" disabled>
+          💾 Обновить
+        </button>
+      </div>
+
+      <textarea id="editor" placeholder="# YAML появится здесь"></textarea>
+    </div>
+
+    <!-- ERROR HANDLE -->
+    <div id="backendError" class="toast hidden">
+      Backend error
+    </div>
+
+    <!-- UPDATE HANDLE -->
+    <div id="successToast" class="toast success hidden">
+      Компонент успешно обновлён
+    </div>
+
+  </div>
+
+  <!-- MODAL UPLOAD/DOWNLOAD -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle"></h2>
+        <div id="modalCloseX" class="modal-close">×</div>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- INPUT FILE FORM -->
+  <input type="file" id="uploadFileInput" class="hidden">
+
+  <script src="script.js"></script>
+</body>
+
+</html>

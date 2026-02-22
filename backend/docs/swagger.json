@@ -1,0 +1,649 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "API для управления YAML файлами компонентов и контекстов",
+        "title": "Dochub API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/",
+    "paths": {
+        "/api/addComponent": {
+            "post": {
+                "description": "Создает новый компонент по указанному пути",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Components"
+                ],
+                "summary": "Добавить новый компонент",
+                "parameters": [
+                    {
+                        "description": "Путь для нового компонента",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.AddComponentRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Компонент успешно создан",
+                        "schema": {
+                            "$ref": "#/definitions/models.AddComponentResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Неверный запрос",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "405": {
+                        "description": "Метод не разрешен",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Ошибка создания компонента",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/deleteComponent": {
+            "post": {
+                "description": "Удаляет компонент по указанному пути",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Components"
+                ],
+                "summary": "Удалить компонент",
+                "parameters": [
+                    {
+                        "description": "Путь к компоненту для удаления",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.DeleteComponentRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Компонент успешно удален",
+                        "schema": {
+                            "$ref": "#/definitions/models.DeleteComponentResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Неверный запрос",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Компонент не найден",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "405": {
+                        "description": "Метод не разрешен",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/downloadContextsYaml": {
+            "get": {
+                "description": "Скачивает YAML файл с контекстами (contexts_app.yaml)",
+                "produces": [
+                    "application/x-yaml"
+                ],
+                "tags": [
+                    "YAML"
+                ],
+                "summary": "Скачать contexts_app.yaml файл",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "contexts_app.yaml",
+                        "description": "Имя файла для скачивания",
+                        "name": "filename",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "YAML файл",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "500": {
+                        "description": "Ошибка генерации YAML",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/downloadTreeYaml": {
+            "get": {
+                "description": "Скачивает YAML файл с компонентами (components.yaml)",
+                "produces": [
+                    "application/x-yaml"
+                ],
+                "tags": [
+                    "YAML"
+                ],
+                "summary": "Скачать components.yaml файл",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "components.yaml",
+                        "description": "Имя файла для скачивания",
+                        "name": "filename",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "YAML файл",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "500": {
+                        "description": "Ошибка генерации YAML",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/filesStatus": {
+            "get": {
+                "description": "Возвращает статусы загрузки files components.yaml и contexts_app.yaml",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "System"
+                ],
+                "summary": "Проверить статусы загрузки файлов",
+                "responses": {
+                    "200": {
+                        "description": "Статусы файлов",
+                        "schema": {
+                            "$ref": "#/definitions/models.FileStatusResponse"
+                        }
+                    },
+                    "405": {
+                        "description": "Метод не разрешен",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/getComponent": {
+            "post": {
+                "description": "Возвращает данные компонента по указанному пути",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Components"
+                ],
+                "summary": "Получить компонент по пути",
+                "parameters": [
+                    {
+                        "description": "Путь к компоненту",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.GetComponentRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Данные компонента",
+                        "schema": {
+                            "$ref": "#/definitions/models.ComponentResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Неверный запрос",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Компонент не найден",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "405": {
+                        "description": "Метод не разрешен",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/getTree": {
+            "get": {
+                "description": "Возвращает структуру дерева компонентов в JSON формате",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Components"
+                ],
+                "summary": "Получить дерево компонентов",
+                "responses": {
+                    "200": {
+                        "description": "Структура дерева компонентов",
+                        "schema": {
+                            "$ref": "#/definitions/models.SuccessResponseWithDataOnly"
+                        }
+                    },
+                    "405": {
+                        "description": "Метод не разрешен",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Ошибка формирования дерева",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/reloadFiles": {
+            "get": {
+                "description": "Перезагружает YAML файлы (components.yaml и contexts_app.yaml) из файловой системы",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "System"
+                ],
+                "summary": "Перезагрузить файлы",
+                "responses": {
+                    "200": {
+                        "description": "Файлы успешно перезагружены",
+                        "schema": {
+                            "$ref": "#/definitions/models.SuccessResponseWithSuccesOnly"
+                        }
+                    },
+                    "405": {
+                        "description": "Метод не разрешен",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Ошибка перезагрузки",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/updateComponent": {
+            "post": {
+                "description": "Обновляет данные компонента по указанному пути",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Components"
+                ],
+                "summary": "Обновить компонент",
+                "parameters": [
+                    {
+                        "description": "Путь к компоненту и новые данные YAML",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.UpdateComponentRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Компонент успешно обновлен",
+                        "schema": {
+                            "$ref": "#/definitions/models.UpdateComponentResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Неверный запрос",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "405": {
+                        "description": "Метод не разрешен",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Ошибка обновления компонента",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/uploadContextsYaml": {
+            "post": {
+                "description": "Загружает YAML файл с контекстами (contexts_app.yaml) в систему",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "YAML"
+                ],
+                "summary": "Загрузить contexts_app.yaml файл",
+                "parameters": [
+                    {
+                        "type": "file",
+                        "description": "YAML файл с контекстами",
+                        "name": "yaml_file",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешная загрузка",
+                        "schema": {
+                            "$ref": "#/definitions/models.SuccessResponseWithSuccesOnly"
+                        }
+                    },
+                    "400": {
+                        "description": "Неверный запрос",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "405": {
+                        "description": "Метод не разрешен",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Ошибка сервера",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/uploadTreeYaml": {
+            "post": {
+                "description": "Загружает YAML файл с компонентами (components.yaml) в систему",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "YAML"
+                ],
+                "summary": "Загрузить components.yaml файл",
+                "parameters": [
+                    {
+                        "type": "file",
+                        "description": "YAML файл с компонентами",
+                        "name": "yaml_file",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешная загрузка",
+                        "schema": {
+                            "$ref": "#/definitions/models.SuccessResponseWithSuccesOnly"
+                        }
+                    },
+                    "400": {
+                        "description": "Неверный запрос",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "405": {
+                        "description": "Метод не разрешен",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Ошибка сервера",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "models.AddComponentRequest": {
+            "type": "object",
+            "properties": {
+                "path": {
+                    "type": "string",
+                    "example": "new.component.path"
+                }
+            }
+        },
+        "models.AddComponentResponse": {
+            "type": "object",
+            "properties": {
+                "component": {
+                    "type": "object",
+                    "properties": {
+                        "path": {
+                            "type": "string",
+                            "example": "some.component.path"
+                        }
+                    }
+                },
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "models.ComponentResponse": {
+            "type": "object",
+            "properties": {
+                "component": {
+                    "type": "object",
+                    "properties": {
+                        "data": {},
+                        "found": {
+                            "type": "boolean",
+                            "example": true
+                        },
+                        "path": {
+                            "type": "string",
+                            "example": "some.component.path"
+                        }
+                    }
+                },
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "models.DeleteComponentRequest": {
+            "type": "object",
+            "properties": {
+                "path": {
+                    "type": "string",
+                    "example": "some.component.path"
+                }
+            }
+        },
+        "models.DeleteComponentResponse": {
+            "type": "object",
+            "properties": {
+                "component": {
+                    "type": "object",
+                    "properties": {
+                        "found": {
+                            "type": "boolean",
+                            "example": true
+                        }
+                    }
+                },
+                "success": {
+                    "type": "boolean",
+                    "example": false
+                }
+            }
+        },
+        "models.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "type": "string",
+                    "example": "Not Found"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "success": {
+                    "type": "boolean",
+                    "example": false
+                }
+            }
+        },
+        "models.FileStatusResponse": {
+            "type": "object",
+            "properties": {
+                "componentsStatus": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "contextsStatus": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "models.GetComponentRequest": {
+            "type": "object",
+            "properties": {
+                "path": {
+                    "type": "string",
+                    "example": "some.component.path"
+                }
+            }
+        },
+        "models.SuccessResponseWithDataOnly": {
+            "type": "object",
+            "properties": {
+                "data": {}
+            }
+        },
+        "models.SuccessResponseWithSuccesOnly": {
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "models.UpdateComponentRequest": {
+            "type": "object",
+            "properties": {
+                "path": {
+                    "type": "string",
+                    "example": "existing.component.path"
+                },
+                "yaml": {
+                    "type": "string",
+                    "example": "name: Component\ndescription: New component"
+                }
+            }
+        },
+        "models.UpdateComponentResponse": {
+            "type": "object",
+            "properties": {
+                "component": {
+                    "type": "object",
+                    "properties": {
+                        "data": {},
+                        "path": {
+                            "type": "string",
+                            "example": "some.component.path"
+                        }
+                    }
+                },
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        }
+    }
+}

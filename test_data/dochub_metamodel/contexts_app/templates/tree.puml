@@ -1,0 +1,40 @@
+@startwbs
+!theme vibrant
+skinparam hyperlinkColor #B371FD
+skinparam ArrowColor #000000
+
+skinparam wbsDiagram {
+    BorderColor #000000
+    BackgroundColor #FFFFFF
+    FontColor #B371FD
+    FontSize 14
+}
+
+skinparam rectangle {
+    RoundCorner 25
+    BorderThickness 0.5
+    BackgroundColor #FFFFFF
+}
+
+skinparam LineStyle curved
+
+<style>
+wbsDiagram {
+  node {
+    BackgroundColor #FFFFFF
+    BorderColor #000000
+    FontColor #B371FD
+    BorderThickness 0.5
+  }
+  arrow {
+    LineThickness 0.8
+    LineColor #000000
+    LineStyle curved
+  }
+}
+</style>
+* Контексты
+{{&.}}
+@endwbs
+
+

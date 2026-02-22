@@ -1,0 +1,13 @@
+$package:
+  dochub: # Идентификатор пакета
+    # Краткое название пакета
+    name: DocHub метамодель
+    # Поставщик
+    vendor: R.Piontik
+    # Описание
+    description: Облегченная метамодель для описания прикладного слоя
+    # Версия
+    version: 4.1.0
+
+imports:
+  - contexts_app/root.yaml

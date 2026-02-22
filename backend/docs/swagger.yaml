@@ -1,0 +1,433 @@
+basePath: /
+definitions:
+  models.AddComponentRequest:
+    properties:
+      path:
+        example: new.component.path
+        type: string
+    type: object
+  models.AddComponentResponse:
+    properties:
+      component:
+        properties:
+          path:
+            example: some.component.path
+            type: string
+        type: object
+      success:
+        example: true
+        type: boolean
+    type: object
+  models.ComponentResponse:
+    properties:
+      component:
+        properties:
+          data: {}
+          found:
+            example: true
+            type: boolean
+          path:
+            example: some.component.path
+            type: string
+        type: object
+      success:
+        example: true
+        type: boolean
+    type: object
+  models.DeleteComponentRequest:
+    properties:
+      path:
+        example: some.component.path
+        type: string
+    type: object
+  models.DeleteComponentResponse:
+    properties:
+      component:
+        properties:
+          found:
+            example: true
+            type: boolean
+        type: object
+      success:
+        example: false
+        type: boolean
+    type: object
+  models.ErrorResponse:
+    properties:
+      error:
+        example: Not Found
+        type: string
+      message:
+        type: string
+      success:
+        example: false
+        type: boolean
+    type: object
+  models.FileStatusResponse:
+    properties:
+      componentsStatus:
+        example: true
+        type: boolean
+      contextsStatus:
+        example: true
+        type: boolean
+      success:
+        example: true
+        type: boolean
+    type: object
+  models.GetComponentRequest:
+    properties:
+      path:
+        example: some.component.path
+        type: string
+    type: object
+  models.SuccessResponseWithDataOnly:
+    properties:
+      data: {}
+    type: object
+  models.SuccessResponseWithSuccesOnly:
+    properties:
+      success:
+        example: true
+        type: boolean
+    type: object
+  models.UpdateComponentRequest:
+    properties:
+      path:
+        example: existing.component.path
+        type: string
+      yaml:
+        example: |-
+          name: Component
+          description: New component
+        type: string
+    type: object
+  models.UpdateComponentResponse:
+    properties:
+      component:
+        properties:
+          data: {}
+          path:
+            example: some.component.path
+            type: string
+        type: object
+      success:
+        example: true
+        type: boolean
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API для управления YAML файлами компонентов и контекстов
+  title: Dochub API
+  version: "1.0"
+paths:
+  /api/addComponent:
+    post:
+      consumes:
+      - application/json
+      description: Создает новый компонент по указанному пути
+      parameters:
+      - description: Путь для нового компонента
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.AddComponentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Компонент успешно создан
+          schema:
+            $ref: '#/definitions/models.AddComponentResponse'
+        "400":
+          description: Неверный запрос
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "405":
+          description: Метод не разрешен
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Ошибка создания компонента
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Добавить новый компонент
+      tags:
+      - Components
+  /api/deleteComponent:
+    post:
+      consumes:
+      - application/json
+      description: Удаляет компонент по указанному пути
+      parameters:
+      - description: Путь к компоненту для удаления
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.DeleteComponentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Компонент успешно удален
+          schema:
+            $ref: '#/definitions/models.DeleteComponentResponse'
+        "400":
+          description: Неверный запрос
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Компонент не найден
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "405":
+          description: Метод не разрешен
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Удалить компонент
+      tags:
+      - Components
+  /api/downloadContextsYaml:
+    get:
+      description: Скачивает YAML файл с контекстами (contexts_app.yaml)
+      parameters:
+      - default: contexts_app.yaml
+        description: Имя файла для скачивания
+        in: query
+        name: filename
+        type: string
+      produces:
+      - application/x-yaml
+      responses:
+        "200":
+          description: YAML файл
+          schema:
+            type: string
+        "500":
+          description: Ошибка генерации YAML
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Скачать contexts_app.yaml файл
+      tags:
+      - YAML
+  /api/downloadTreeYaml:
+    get:
+      description: Скачивает YAML файл с компонентами (components.yaml)
+      parameters:
+      - default: components.yaml
+        description: Имя файла для скачивания
+        in: query
+        name: filename
+        type: string
+      produces:
+      - application/x-yaml
+      responses:
+        "200":
+          description: YAML файл
+          schema:
+            type: string
+        "500":
+          description: Ошибка генерации YAML
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Скачать components.yaml файл
+      tags:
+      - YAML
+  /api/filesStatus:
+    get:
+      description: Возвращает статусы загрузки files components.yaml и contexts_app.yaml
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Статусы файлов
+          schema:
+            $ref: '#/definitions/models.FileStatusResponse'
+        "405":
+          description: Метод не разрешен
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Проверить статусы загрузки файлов
+      tags:
+      - System
+  /api/getComponent:
+    post:
+      consumes:
+      - application/json
+      description: Возвращает данные компонента по указанному пути
+      parameters:
+      - description: Путь к компоненту
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GetComponentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Данные компонента
+          schema:
+            $ref: '#/definitions/models.ComponentResponse'
+        "400":
+          description: Неверный запрос
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Компонент не найден
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "405":
+          description: Метод не разрешен
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Получить компонент по пути
+      tags:
+      - Components
+  /api/getTree:
+    get:
+      description: Возвращает структуру дерева компонентов в JSON формате
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Структура дерева компонентов
+          schema:
+            $ref: '#/definitions/models.SuccessResponseWithDataOnly'
+        "405":
+          description: Метод не разрешен
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Ошибка формирования дерева
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Получить дерево компонентов
+      tags:
+      - Components
+  /api/reloadFiles:
+    get:
+      description: Перезагружает YAML файлы (components.yaml и contexts_app.yaml)
+        из файловой системы
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Файлы успешно перезагружены
+          schema:
+            $ref: '#/definitions/models.SuccessResponseWithSuccesOnly'
+        "405":
+          description: Метод не разрешен
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Ошибка перезагрузки
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Перезагрузить файлы
+      tags:
+      - System
+  /api/updateComponent:
+    post:
+      consumes:
+      - application/json
+      description: Обновляет данные компонента по указанному пути
+      parameters:
+      - description: Путь к компоненту и новые данные YAML
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateComponentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Компонент успешно обновлен
+          schema:
+            $ref: '#/definitions/models.UpdateComponentResponse'
+        "400":
+          description: Неверный запрос
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "405":
+          description: Метод не разрешен
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Ошибка обновления компонента
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Обновить компонент
+      tags:
+      - Components
+  /api/uploadContextsYaml:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Загружает YAML файл с контекстами (contexts_app.yaml) в систему
+      parameters:
+      - description: YAML файл с контекстами
+        in: formData
+        name: yaml_file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Успешная загрузка
+          schema:
+            $ref: '#/definitions/models.SuccessResponseWithSuccesOnly'
+        "400":
+          description: Неверный запрос
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "405":
+          description: Метод не разрешен
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Ошибка сервера
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Загрузить contexts_app.yaml файл
+      tags:
+      - YAML
+  /api/uploadTreeYaml:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Загружает YAML файл с компонентами (components.yaml) в систему
+      parameters:
+      - description: YAML файл с компонентами
+        in: formData
+        name: yaml_file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Успешная загрузка
+          schema:
+            $ref: '#/definitions/models.SuccessResponseWithSuccesOnly'
+        "400":
+          description: Неверный запрос
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "405":
+          description: Метод не разрешен
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Ошибка сервера
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Загрузить components.yaml файл
+      tags:
+      - YAML
+swagger: "2.0"

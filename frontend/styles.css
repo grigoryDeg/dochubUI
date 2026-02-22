@@ -1,0 +1,517 @@
+@keyframes nudge {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-6px); }
+  50%  { transform: translateX(6px); }
+  75%  { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+.file-row.nudge {
+  animation: nudge 0.3s ease;
+}
+
+:root {
+  --bg: #0f1115;
+  --panel: #141720;
+  --panel2: #1b1f2d;
+  --border: #2a2f45;
+  --text: #eaeaf0;
+  --muted: #8a8fa8;
+  --accent: #6b7cff;
+  --danger: #ff6b6b;
+
+  --top-bar-height: 56px;
+}
+
+* {
+  box-sizing: border-box
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: var(--bg);
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 400ms ease;
+}
+
+.app-loading .app {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
+  width: auto;
+}
+
+.tree {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+}
+
+.tree.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  filter: grayscale(0.3) brightness(0.8);
+  background: linear-gradient(0deg, #2228 0%, #2220 100%);
+}
+
+.header {
+  padding: 16px 20px;
+  height: var(--top-bar-height);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.add-root {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--accent);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.add-root:hover {
+  background: rgba(107, 124, 255, 0.1);
+}
+
+.add-root.disabled,
+.add-root:disabled {
+  color: #888;
+  border-color: #333;
+  background: none;
+  cursor: not-allowed;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.add-root.disabled:hover,
+.add-root:disabled:hover {
+  background: none !important;
+  color: #888 !important;
+}
+
+/* TREE NODES */
+.node {
+  margin-left: 16px
+}
+
+.node-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+}
+
+.node-row:hover {
+  background: var(--panel2);
+}
+
+.node-row.active {
+  background: rgba(107, 124, 255, .15);
+}
+
+.badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  color: var(--muted);
+}
+
+/* TOOLTIP */
+.tooltip {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 6px;
+  background: #0c0e14;
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+  color: var(--muted);
+  max-width: 420px;
+  word-break: break-all;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: .15s;
+  z-index: 999;
+}
+
+.node-row:hover .tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ACTIONS */
+.actions {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+}
+
+.node-row:hover .actions {
+  opacity: 1;
+}
+
+.btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn.add {
+  color: var(--accent);
+}
+
+.btn.add:hover {
+  background: rgba(107, 124, 255, 0.15);
+}
+
+.btn.del {
+  color: var(--danger);
+}
+
+.btn.del:hover {
+  background: rgba(255, 107, 107, 0.15);
+}
+
+/* RIGHT EDITOR */
+.editor {
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
+}
+
+.gutter {
+  background: #2a2f45;
+  cursor: col-resize;
+}
+
+.editor-header {
+  height: var(--top-bar-height);
+  padding: 22.3px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+textarea {
+  flex: 1;
+  width: 100%;
+  background: #0c0e14;
+  border: none;
+  color: #dcdcf0;
+  font-family: JetBrains Mono, monospace;
+  font-size: 13px;
+  padding: 16px;
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+}
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #ff6b6b;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+  z-index: 999;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: all 0.8s cubic-bezier(.4,0,.2,1);
+}
+
+.toast.success {
+  background: #2ecc71;
+}
+
+.toast.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(-20px) !important;
+}
+
+.save-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--accent);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  opacity: .5;
+}
+
+.save-btn:not(:disabled) {
+  opacity: 1;
+}
+
+.save-btn:not(:disabled):hover {
+  background: rgba(107, 124, 255, 0.15);
+}
+
+.save-btn:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #555;
+  transition: background 0.5s;
+}
+
+
+.status-dot.loaded {
+  background: #4caf50;
+}
+
+/* состояния */
+.status-ok {
+  background: #2ecc71;
+}
+
+/* зелёный */
+.status-error {
+  background: #ff6b6b;
+}
+
+/* красный */
+.status-loading {
+  background: #f1c40f;
+}
+
+/* жёлтый */
+
+.header-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--muted);
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.icon-btn:hover {
+  background: rgba(107, 124, 255, 0.12);
+  color: var(--accent);
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 420px;
+  max-width: 90%;
+  padding: 0;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  transform: translateY(-20px);
+  transition: transform 0.3s ease;
+  cursor: grab;
+  color: var(--text);
+}
+
+.modal-overlay.show .modal {
+  transform: translateY(0);
+}
+
+.modal-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 18px;
+  padding: 4px;
+}
+
+.modal-close:hover {
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+}
+
+.modal-body {
+  padding: 16px 20px;
+}
+
+.modal-footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.file-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.file-row + .file-row {
+  margin-top: 6px;
+}
+
+
+.file-name {
+  font-family: JetBrains Mono, monospace;
+  font-size: 13px;
+}
+
+.file-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* TEXT BUTTON */
+.file-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--accent);
+}
+
+.file-btn:hover {
+  background: rgba(107,124,255,0.12);
+}
+
+.file-btn.danger {
+  color: var(--danger);
+  border-color: rgba(255,107,107,.4);
+}
+
+.file-btn.danger:hover {
+  background: rgba(255,107,107,.15);
+}
+
+.icon-btn {
+  cursor: pointer;
+  opacity: 0.8;
+}
+.icon-btn:hover {
+  opacity: 1;
+}
+
+input[type='file'].hidden {
+  display: none;
+}
+
+/* .hidden {
+  display: none;
+} */
+
+#reloadTreeBtn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}

@@ -1,0 +1,478 @@
+components:
+  system.frontend.namespace.ui:
+    title: UI modules
+    entity: package
+    type: frontend'
+    links:
+    - id: system.backend.namespace.core
+      direction: -->
+  system.frontend.namespace.ui.service.dashboard:
+    title: Dashboard service
+    entity: component
+    type: service
+    aspects: React Application
+    aspects_app: SPA Module
+    basic:
+      status: Active
+      description: Главная панель управления для пользователей
+      name: Dashboard Service
+      id: fe.dashboard
+      version: 1.5.2
+      environment: Production
+    team:
+      wbband: Alpha
+      repository: /frontend/dashboard
+      department: Portal Development
+      contacts: ui-team@company.com
+      owner: UI Team
+      developer: Frontend Devs
+    technical:
+      metrics: Prometheus
+      cache: Redis
+      config: Environment Variables
+      logging: ELK Stack
+      api_version: v2
+      language: TypeScript
+      framework: React 18
+      database: N/A
+    dependencies:
+    - purpose: Получение данных
+      status: Active
+      criticality: High
+      health_check: /health
+      name: Core API
+      version: ">=2.0"
+    - purpose: Аутентификация
+      status: Active
+      criticality: High
+      health_check: /auth/health
+      name: Auth Service
+      version: "1.5"
+    metrics:
+      availability: 99.8%
+      latency: <150ms
+      rps: "500"
+      error_rate: 0.3%
+    resources:
+      cpu: 200m
+      memory: 512Mi
+      disk: 2Gi
+      replicas: 3
+    monitoring:
+      prometheus: /prometheus/targets
+      alerts:
+      - level: Critical
+        rule: ErrorRate > 5%
+        description: Высокий уровень ошибок
+      - level: Warning
+        rule: Latency > 300ms
+        description: Высокая задержка ответов
+      grafana: /grafana/d/dashboard
+    meta:
+      created_at: "2023-01-15"
+      updated_at: "2024-05-20"
+      version: 1.5.2
+    links:
+    - title: Data request
+      id: system.backend.namespace.core.service.api
+      direction: -->
+      contract: REST API
+  system.backend.namespace.core.service:
+    title: SERVICE
+    entity: component
+    type: service
+  user:
+    title: User
+    entity: actor
+    type: external
+    links:
+    - title: Uses user interfaces
+      id: system.frontend.namespace.ui.service.profile
+      direction: -->
+    - direction: -->
+      id: system.frontend.namespace.ui
+  system:
+    title: SYSTEM
+    entity: package
+    type: null
+  system.frontend:
+    title: Frontend system
+    entity: component
+    type: system
+    name: Frontend System
+    status: Active
+    teams:
+      owner: UI Platform Team
+      developer: Frontend Team
+      support: Support Team
+    metrics:
+      availability: 99.9%
+      response_time: <200ms
+      throughput: 1000 rps
+    incidents:
+      high: 1
+      medium: 2
+      low: 5
+      critical: 0
+    services:
+    - name: UI Service
+      id: service.ui
+      version: 1.5
+      status: Active
+      description: Основной UI сервис
+    - status: Active
+      description: API Gateway
+      name: Gateway Service
+      id: service.gateway
+      version: 1.2
+    id: system.frontend
+    purpose: Обеспечение пользовательского интерфейса
+    resources:
+      jira: FE
+      documentation: /wiki/frontend
+      repository: /frontend/platform
+      wiki: /confluence/frontend
+    aspects: Web UI Platform
+    version: 2.0
+    criticality: High
+    aspects_app: Single Page Application
+  system.frontend.namespace.ui.service.profile:
+    title: User profile service
+    entity: component
+    type: service
+    aspects: React Application
+    aspects_app: SPA Module
+    basic:
+      status: Active
+      description: Управление профилем пользователя
+      name: Profile Service
+      id: fe.profile
+      version: 1.2.1
+      environment: Production
+    team:
+      owner: UI Team
+      developer: Frontend Devs
+      wbband: Beta
+      repository: /frontend/profile
+      department: Portal Development
+      contacts: ui-team@company.com
+    technical:
+      metrics: Prometheus
+      database: N/A
+      cache: Local Storage
+      config: Environment Variables
+      logging: Sentry
+      api_version: v1
+      language: TypeScript
+      framework: React 18
+    dependencies:
+    - status: Active
+      criticality: High
+      health_check: /health
+      name: Core API
+      version: ">=2.0"
+      purpose: CRUD операции с профилем
+    - name: Storage Service
+      version: "1.0"
+      purpose: Загрузка аватаров
+      status: Active
+      criticality: Medium
+      health_check: /storage/health
+    metrics:
+      availability: 99.9%
+      latency: <100ms
+      rps: "300"
+      error_rate: 0.1%
+    resources:
+      cpu: 150m
+      memory: 384Mi
+      disk: 1Gi
+      replicas: 2
+    monitoring:
+      grafana: /grafana/d/profile
+      prometheus: /prometheus/targets
+      alerts:
+      - level: Critical
+        rule: Availability < 99%
+        description: Сервис недоступен
+    meta:
+      created_at: "2023-03-10"
+      updated_at: "2024-04-15"
+      version: 1.2.1
+    links:
+    - title: Profile control
+      id: system.backend.namespace.core.service.api
+      direction: -->
+      contract: REST API
+  system.backend.namespace.core.service.worker:
+    title: Worker
+    entity: component
+    type: service
+    aspects: Background Worker
+    aspects_app: Async Processor
+    basic:
+      name: Background Worker
+      id: be.worker
+      version: 1.8.4
+      environment: Production
+      status: Active
+      description: Асинхронная обработка задач
+    team:
+      wbband: Core
+      repository: /backend/worker
+      department: Platform Development
+      contacts: core-team@company.com
+      owner: Core Team
+      developer: Backend Devs
+    technical:
+      metrics: Prometheus
+      config: Environment Variables
+      logging: ELK Stack
+      api_version: N/A
+      language: Python
+      framework: Celery
+      database: PostgreSQL 15
+      cache: Redis
+    dependencies:
+    - name: RabbitMQ
+      version: "3.12"
+      purpose: Очередь задач
+      status: Active
+      criticality: High
+      health_check: /mq/health
+    - name: PostgreSQL
+      version: "15"
+      purpose: Результаты обработки
+      status: Active
+      criticality: Medium
+      health_check: /db/health
+    metrics:
+      availability: 99.95%
+      latency: <1000ms
+      rps: "100"
+      error_rate: 0.5%
+    resources:
+      cpu: 500m
+      memory: 1Gi
+      disk: 5Gi
+      replicas: 2
+    monitoring:
+      prometheus: /prometheus/targets
+      alerts:
+      - level: Critical
+        rule: Queue Length > 1000
+        description: Переполнение очереди
+      - rule: ErrorRate > 2%
+        description: Ошибки обработки
+        level: Warning
+      grafana: /grafana/d/worker
+    meta:
+      created_at: "2023-02-20"
+      updated_at: "2024-05-18"
+      version: 1.8.4
+    links:
+    - title: Results sending
+      id: system.backend.namespace.core.service.api
+      direction: -->
+      contract: gRPC
+  system.frontend.namespace:
+    title: NAMESPACE
+    entity: package
+    type: namespace
+  system.backend.namespace.core:
+    title: Core modules
+    entity: package
+    type: backend
+  system.frontend.namespace.ui.service:
+    title: SERVICE
+    entity: component
+    type: service
+  admin:
+    title: Admin
+    entity: actor
+    type: internal
+    links:
+    - title: Uses admin interfaces
+      direction: -->
+      id: system.frontend.namespace.ui.service.dashboard
+    - id: system.frontend.namespace.ui
+      direction: -->
+    - id: system.backend.namespace.core.service.new_service
+      direction: -->
+  system.backend:
+    title: Backend system
+    entity: component
+    type: system
+    status: Active
+    criticality: High
+    teams:
+      support: Platform Support
+      owner: Core Platform Team
+      developer: Backend Team
+    aspects: Microservices Architecture
+    name: Backend System
+    purpose: Бизнес логика и обработка данных
+    resources:
+      jira: BE
+      documentation: /wiki/backend
+      repository: /backend/core
+      wiki: /confluence/backend
+    incidents:
+      low: 3
+      critical: 0
+      high: 0
+      medium: 1
+    aspects_app: REST API
+    id: system.backend
+    version: 3.1
+    services:
+    - name: Core API
+      id: service.api
+      version: 2.0
+      status: Active
+      description: Основной API
+    - name: Worker
+      id: service.worker
+      version: 1.8
+      status: Active
+      description: Фоновый обработчик
+    metrics:
+      availability: 99.95%
+      response_time: <100ms
+      throughput: 5000 rps
+  system.backend.namespace.core.service.api:
+    title: Core API service
+    entity: component
+    type: service
+    aspects: Microservice
+    aspects_app: REST API
+    basic:
+      id: be.core-api
+      version: 2.3.0
+      environment: Production
+      status: Active
+      description: Основной API для бизнес логики
+      name: Core API Service
+    team:
+      owner: Core Team
+      developer: Backend Devs
+      wbband: Core
+      repository: /backend/core-api
+      department: Platform Development
+      contacts: core-team@company.com
+    technical:
+      metrics: Prometheus
+      config: Consul
+      logging: ELK Stack
+      api_version: v2
+      language: Go
+      framework: Gin
+      database: PostgreSQL 15
+      cache: Redis
+    dependencies:
+    - name: PostgreSQL
+      version: "15"
+      purpose: Основное хранилище
+      status: Active
+      criticality: High
+      health_check: /db/health
+    - name: Redis
+      version: "7.0"
+      purpose: Кэширование
+      status: Active
+      criticality: Medium
+      health_check: /cache/health
+    metrics:
+      availability: 99.99%
+      latency: <50ms
+      rps: "5000"
+      error_rate: 0.01%
+    resources:
+      cpu: 1000m
+      memory: 2Gi
+      disk: 10Gi
+      replicas: 5
+    monitoring:
+      grafana: /grafana/d/core-api
+      prometheus: /prometheus/targets
+      alerts:
+      - description: Ошибки API
+        level: Critical
+        rule: ErrorRate > 1%
+      - level: Critical
+        rule: P99 Latency > 200ms
+        description: Высокая задержка
+    meta:
+      updated_at: "2024-05-25"
+      version: 2.3.0
+      created_at: "2022-11-01"
+    links:
+    - title: Getting tasks
+      direction: <--
+      contract: gRPC
+      id: system.backend.namespace.core.service.worker
+  system.backend.namespace:
+    title: NAMESPACE
+    entity: component
+    type: namespace
+  system.backend.namespace.core.service.new_service:
+    title: new_service
+    entity: component
+    type: service
+    aspects: N/D
+    aspects_app: N/D
+    basic:
+      id: N/D
+      version: N/D
+      environment: N/D
+      status: N/D
+      description: N/D
+      name: N/D
+    team:
+      owner: N/D
+      developer: N/D
+      wbband: N/D
+      repository: N/D
+      department: N/D
+      contacts: N/D
+    technical:
+      metrics: N/D
+      config: N/D
+      logging: N/D
+      api_version: N/D
+      language: N/D
+      framework: N/D
+      database: N/D
+      cache: N/D
+    dependencies:
+    - health_check: N/D
+      name: N/D
+      version: N/D
+      purpose: N/D
+      status: N/D
+      criticality: N/D
+    metrics:
+      availability: N/D
+      latency: N/D
+      rps: N/D
+      error_rate: N/D
+    resources:
+      cpu: N/D
+      memory: N/D
+      disk: N/D
+      replicas: N/D
+    monitoring:
+      prometheus: N/D
+      alerts:
+      - rule: N/D
+        description: N/D
+        level: N/D
+      grafana: N/D
+    meta:
+      created_at: N/D
+      updated_at: N/D
+      version: N/D
+    links:
+    - title: Results sending
+      id: system.backend.namespace.core.service.api
+      direction: -->

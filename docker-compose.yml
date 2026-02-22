@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: go_backend
+    ports:
+      - "8080:8080"
+    restart: always
+    volumes:
+    - ./backend/config:/root/config
+    - ./test_data:/root/test_data
+
+  frontend:
+    build: ./frontend
+    container_name: js_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: always

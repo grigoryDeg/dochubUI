@@ -1,0 +1,24 @@
+contexts_app:
+  lk.profile.component:
+    title: Компонентная структура
+    extra-links: false
+    components:
+    - system.frontend.namespace.ui.service.dashboard
+    - user
+    - system.frontend.namespace.ui.service.profile
+    - system.backend.namespace.core.service.worker
+    - admin
+    - system.backend.namespace.core.service.api
+    - system.backend.namespace.core.service.new_service
+    location: ЛК/Профиль/2. Компонентная структура
+  lk.profile.context:
+    title: Контейнерная структура
+    extra-links: false
+    components:
+    - system.frontend.namespace.ui
+    - user
+    - system.backend.namespace.core
+    - admin
+    location: ЛК/Профиль/1. Контейнерная структура
+imports:
+- components.yaml
